@@ -1,0 +1,20 @@
+useradd -m petro
+passwd petro
+usermod -aG sudo petro
+su - petro
+mkdir petro
+cd petro
+touch sandiuk
+ln -s sandiuk symbolic_name_sandiuk
+sudo cp sandiuk /sandiuk
+sudo chown root:root /sandiuk
+sudo chmod 644 /sandiuk
+ls -l
+cd /
+ls -l
+cd -
+touch script.sh
+echo '#!/bin/bash' >> script.sh
+echo 'grep "/bin/bash" /etc/passwd | cut -d: -f1' >> script.sh
+chmod +x script.sh
+./script.sh
